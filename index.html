@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Andreas | Sandex Games</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #090d14;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #171f2c;
+      padding: 20px;
+      border-bottom: 2px solid #c99a32;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    header p {
+      color: #aab4c5;
+      margin-bottom: 0;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .game {
+      background: #111823;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #344154;
+    }
+
+    .screen {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05080d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen h2 {
+      color: #c99a32;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      padding: 15px;
+      background: #171f2c;
+    }
+
+    button {
+      background: #c99a32;
+      color: #090d14;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #edbd53;
+    }
+
+    #game-container:fullscreen {
+      background: #05080d;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #game-container:fullscreen .screen {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    #game-container:fullscreen iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>GRAND THEFT AUTO: SAN ANDREAS</h1>
+  <p>SANDEX GAMES // OPEN WORLD</p>
+</header>
+
+<main>
+  <div class="game" id="game-container">
+
+    <div class="screen" id="game-screen">
+      <div>
+        <h2>GAME PLAYER</h2>
+        <p>Authorized game embed will appear here.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="toggleFullscreen()">
+        ⛶ FULLSCREEN
+      </button>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  function toggleFullscreen() {
+    const player = document.getElementById("game-container");
+
+    if (!document.fullscreenElement) {
+      player.requestFullscreen().catch(error => {
+        console.error("Fullscreen error:", error);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  }
+</script>
+
+</body>
+</html>
